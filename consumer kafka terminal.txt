@@ -1,0 +1,11 @@
+terminal 2 
+cd ~/kafka_2.13-3.7.0
+bin/kafka-server-start.sh config/server.properties
+start consumer kafka 
+
+RUN spark stream script 
+cd ~/Documents/ecom
+
+spark-submit \
+--packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.0 \
+spark_stream.py

@@ -1,0 +1,21 @@
+Start Hive Serve
+
+hive --service hiveserver2 
+
+verify hive server listening 
+lsof -i :10000
+
+Open tableau -
+
+CLick Connect to a server hive 
+
+In respective field fill  the details
+
+| Field              | Value                         |
+| ------------------ | ----------------------------- |
+| **Server**         | `localhost`                   |
+| **Port**           | `10000`                       |
+| **Authentication** | None (or “No Authentication”) |
+| **Transport**      | Binary (default)              |
+
+Choose default, Tables ecommerce_clean , customer360_hive

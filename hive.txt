@@ -1,0 +1,51 @@
+Create tables
+
+CREATE TABLE ecommerce (
+  user_id INT,
+  product STRING,
+  price INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ',';
+
+CREATE TABLE ecommerce_clean (
+  user_id INT,
+  product STRING,
+  price INT
+);
+
+Load into Hive from Datalake/transactions into ecommerce table 
+LOAD DATA LOCAL INPATH 'data_lake/transactions' INTO TABLE ecommerce;
+
+insert into table
+INSERT INTO ecommerce_clean
+SELECT
+  user_id,
+  product,
+  price
+FROM staging_ecommerce
+WHERE price > 0;
+
+
+Customer 360 table creation and loading 
+
+CREATE TABLE customer360_hive AS
+SELECT
+  user_id,
+  SUM(price) AS total_spent,
+  AVG(price) AS avg_spent
+FROM ecommerce_clean
+GROUP BY user_id;
+
+
+example qury 
+
+top product
+SELECT product, SUM(price) AS revenue
+FROM ecommerce_clean
+GROUP BY product;
+
+top customer
+SELECT * FROM customer360_hive
+ORDER BY total_spent DESC;
+

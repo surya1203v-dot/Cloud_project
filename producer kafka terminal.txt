@@ -1,0 +1,12 @@
+Terminal 1 : start kafka producer
+
+cd ~/kafka_2.13-3.7.0
+bin/zookeeper-server-start.sh config/zookeeper.properties
+
+RUN the python data generator 
+python producer.py
+
+then the generator produce random data similar to ecommerce
+
+all the data is stored in datalake/transaction/
+it has metadata and csv files 
